@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <!-- link to css stysheet -->
+   <link rel="stylesheet" href="style.css">
+  
+  <title>Frontend Mentor | Room homepage</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; color: hsl(0, 0%, 100%); }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- menu container -->
+    <div class="nav">
+      <div class="nav-bar">
+        <img src="./images/icon-hamburger.svg" alt="">
+      </div>
+      <div class="logo">
+        <img src="./images/logo.svg" alt="">
+      </div>
+      <ul class="menu">
+        <div class="menu-colapse">
+          <img src="./images/icon-close.svg" alt="">
+        </div>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <!-- hero image slider container -->
+     <div class="box hero desktop">
+      <img src="./images/desktop-image-hero-1.jpg" alt="" class="active main">
+      <img src="./images/desktop-image-hero-2.jpg" alt="" class="main">
+      <img src="./images/desktop-image-hero-3.jpg" alt="" class="main">
+     </div>
+     <!-- mobile hero image -->
+     <!-- <div class="box hero mobile">
+      <img src="./images/mobile-image-hero-1.jpg" alt="" class="active main">
+      <img src="./images/mobile-image-hero-2.jpg" alt="" class="main">
+      <img src="./images/mobile-image-hero-3.jpg" alt="" class="main">
+     </div> -->
+     <!-- right contents box -->
+    <div class="box slides">
+      <!-- first slide -->
+      <div class="slide active">
+        <h1 class="bg-text">Discover innovative <br> ways to decorate</h1>
+        <p class="sm-text">We provide unmatched quality, comfort, and style for property owners across the country. Our experts combine form and function in bringing your vision to life. Create a room in your own style with our collection and make your property a reflection of you and what you love.</p>
+        <button class="md-text">Shop now <img src="./images/icon-arrow.svg" alt=""> </button>
+      </div>
+      <!-- second slide -->
+      <div class="slide">
+        <h1 class="bg-text">We are available all <br> across the globe</h1>
+        <p class="sm-text">With stores all over the world, it's easy for you to find furniture for your home or place of business. Locally, we’re in most major cities throughout the country. Find the branch nearest you using our store locator. Any questions? Don't hesitate to contact us today.</p>
+        <button>Shop now <img src="./images/icon-arrow.svg" alt=""> </button>
+      </div>
+      <!-- third slide -->
+      <div class="slide">
+        <h1 class="bg-text">Manufactured with <br> the best materials</h1>
+        <p class="sm-text">Our modern furniture store provide a high level of quality. Our company has invested in advanced technology to ensure that every product is made as perfect and as consistent as possible. With three decades of experience in this industry, we understand what customers want for their home and office.</p>
+        <button>Shop now <img src="./images/icon-arrow.svg" alt=""> </button>
+      </div>
+      <!-- previous and next buttons -->
+      <div class="btns">
+        <button class="previous"> <img src="./images/icon-angle-left.svg" alt=""></button>
+        <button class="next"><img src="./images/icon-angle-right.svg" alt=""></button>
+      </div>
+    </div>
+    <!-- about section -->
+     <div class="box about-dark">
+      <img src="./images/image-about-dark.jpg" alt="" class="main">
+     </div>
+     <div class="box about-content">
+      <h3 class="lg-text">About our furniture</h3>
+      <p class="sm-text">Our multifunctional collection blends design and function to suit your individual taste. Make each room unique, or pick a cohesive theme that best express your interests and what inspires you. Find the furniture pieces you need, from traditional to contemporary styles or anything in between. Product specialists are available to help you create your dream space.</p>
+     </div>
+     <div class="box about-light">
+      <img src="./images/image-about-light.jpg" alt="" class="main">
+     </div>
+  </div>
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="https://github.com/optimist001">optimist</a>.
+  </div>
+
+  <!-- javascipt file -->
+   <script src="script.js"></script>
+</body>
+</html>

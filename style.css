@@ -1,0 +1,370 @@
+/* === League+Spartan google fonts link */
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&display=swap');
+/* === css reset === */
+*{
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* === color variables === */
+:root{
+    --Dark-Gray: hsl(0, 0%, 63%);
+    --Black: hsl(0, 0%, 0%);
+    --White: hsl(0, 0%, 100%);
+    --Very-Dark-Gray: hsl(0, 0%, 27%);
+}
+
+/* === reusable styles === */
+html{
+    font-size: 12px;
+}
+
+img.main{
+    max-width: 100%;
+    min-height: 100%;
+}
+
+.bg-text{
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--Black);
+}
+
+.lg-text{
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--Black);
+}
+
+.md-text{
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--Black);
+}
+
+.sm-text{
+    font-size: .65rem;
+    color: var(--Dark-Gray);
+    line-height: 1.2rem;
+}
+
+.nav-bar,
+.menu-colapse{
+    display: none;
+}
+
+
+/* === hide mobile hero image === */
+.mobile{
+    display: none;
+}
+/* === body style === */
+body{
+    width: 100%;
+    max-width: 1440px;
+    min-height: 100vh;
+    font-family: 'League Spartan', sans-serif;
+    display: grid;
+    place-items: center;
+    background: var(--Black);
+}
+
+.container{
+    width: 90%;
+    display: grid;
+    place-content: center;
+    grid-auto-columns: 300px 300px 100px 300px;
+    grid-template-areas: 
+    "hero hero slides slides"
+    "about-dark about-content about-content about-light";
+}
+
+/* === navigation menu styles === */
+.nav{
+    display: flex;
+    height: 4rem;
+    gap: 2rem;
+    padding: 4rem 0 0 4rem;
+    grid-area: hero;
+    z-index: 100;
+}
+
+.nav .menu{
+    flex: 1;
+    display: flex;
+}
+
+.nav .menu li{
+    padding: 0 1rem;
+    cursor: pointer;
+    text-transform: lowercase;
+}
+
+.nav .menu li a{
+    position: relative;
+    font-size: 1rem;
+    display: inline-block;
+    color: var(--White);
+    padding-bottom: 1rem;
+}
+
+.nav .menu li a::after{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--White);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .3s ease-in-out;
+}
+
+.nav .menu a:hover::after{
+    font-weight: 500;
+    transform: scaleX(1);
+}
+
+/* === hero section style === */
+.hero{
+    grid-area: hero;
+}
+
+.hero img{
+    display: none;
+    transform-origin: center;
+    animation: animate .3s ease-in-out;
+}
+
+.hero img.active{
+    display: flex;
+}
+
+/* === animate hero image === */
+@keyframes animate{
+    from{
+        transform: scale(0);
+    }
+    to{
+        transform: scale(1);
+    }
+}
+
+/* === right contents styles === */
+.slides{
+    grid-area: slides;
+    position: relative;
+    background: var(--White);
+}
+
+.slides .slide{
+    display: none;
+    height: 100%;
+    background: var(--White);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 3rem;
+    padding-left: 5rem;
+    gap: 1rem;
+    transform-origin: center;
+    animation: slide .5s ease-in-out;
+}
+
+/* === animate slides content === */
+@keyframes slide{
+    from{
+        transform: scale(0);
+        opacity: 0;
+    }
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.slides .slide.active{
+    display: flex;
+}
+
+.slide button{
+    background-color: transparent;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: .75rem;
+    transition: all .3s ease-in-out;
+}
+
+.slide button:hover,
+.slide button:active{
+    color: var(--Dark-Gray);
+}
+
+.slide button img{
+    margin-left: .5rem;
+}
+
+.btns{
+    display: flex;
+    position: absolute;
+    /* left: 0; */
+    bottom: 0;
+}
+
+.btns button{
+    width: 4rem;
+    height: 4rem;
+    cursor: pointer;
+    background: var(--Black);
+    transition: all .3s ease-in-out;
+}
+
+.btns button:hover,
+.btns button:active
+{
+    background-color: var(--Dark-Gray);
+}
+
+.btns button img{
+    width: 1rem;
+    margin: 0 auto;
+}
+
+/* === about section styles === */
+
+.about-dark{
+    grid-area: about-dark;
+}
+
+.about-content{
+    grid-area: about-content;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1rem 3rem;
+    gap: .75rem;
+    background: var(--White);
+}
+
+.about-light{
+    grid-area: about-light;
+}
+
+@media screen and (max-width: 768px){
+
+    .container{
+        grid-auto-columns: 200px 200px 100px 200px;
+}
+
+    .nav{
+        padding: 2rem 0 0 2rem;
+    }
+
+    .slides .slide{
+        padding: 1.5rem;
+        padding-left: 3rem;
+    }
+
+    .about-content{
+        padding: 1rem 2rem;
+    }
+
+}
+
+@media screen and (max-width: 500px){
+
+    .container{
+        width: 100%;
+        grid-auto-columns: 1fr;
+        grid-auto-rows: 300px;
+        grid-template-areas: 
+        "hero"
+        "slides"
+        "about-dark"
+        "about-content"
+        "about-light";
+    }
+
+    .nav{
+        padding: 3rem 0 0 2rem;
+    }
+
+    .nav-bar{
+        display: block;
+        margin-right: 6.5rem;
+        cursor: pointer;
+        /* z-index: 1000; */
+    }
+
+    .menu-colapse{
+        display: block;
+        margin: 0;
+        margin-right: auto;
+    }
+
+    .nav .menu{
+        display: none;
+        background: var(--White);
+        width: 100%;
+        align-items: center;
+        /* justify-content: space-around; */
+        padding: 4rem 3rem;
+        position: absolute;
+        top: 0;
+        left: 0;
+        text-align: center;
+    }
+
+    .nav .menu::after{
+        content: '';
+        width: 100%;
+        height: 100vh;
+        background: var(--Dark-Gray);
+        position: absolute;
+        top: 10rem;
+        left: 0;
+        opacity: 0.65;
+    }
+
+    .nav .menu.active{
+        display: flex;
+    }
+
+    .nav .menu li a{
+        color: var(--Black);
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+
+    /* .desktop{
+        display: none;
+    } */
+
+    /* .mobile{
+        display: flex;
+    } */
+
+    .btns{
+        right: 0;
+        top: -4rem;
+    }
+
+    .slides .slide{
+        padding: 2rem 4rem;
+        gap: 2rem;
+    }
+
+    .about-content{
+        padding: 2rem 4rem;
+    }
+
+}   
